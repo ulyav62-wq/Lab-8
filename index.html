@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleShop — интернет-магазин одежды</title>
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<!-- Собственные стили -->
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="bi bi-bag-heart-fill logo-ico"></i> Style<span class="text-pink">Shop</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+        <li class="nav-item"><a class="nav-link active-nav" href="#">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="#catalog">Каталог</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Женщинам</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Мужчинам</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">О нас</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Контакты</a></li>
+      </ul>
+      <!-- Поиск -->
+      <form class="d-flex me-lg-3 my-2 my-lg-0" role="search">
+        <input class="form-control search-input" type="search" placeholder="Поиск товаров...">
+        <button class="btn btn-pink-outline ms-2" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+      <!-- Иконки: избранное, корзина, профиль -->
+      <div class="d-flex align-items-center gap-3 nav-icons">
+        <a href="#" class="nav-icon-link position-relative">
+          <i class="bi bi-heart"></i>
+          <span class="badge rounded-circle pill-badge" id="favCount">0</span>
+        </a>
+        <a href="#" class="nav-icon-link position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">
+          <i class="bi bi-bag"></i>
+          <span class="badge rounded-circle pill-badge" id="cartCount">0</span>
+        </a>
+        <a href="#" class="btn btn-login"><i class="bi bi-person"></i> Войти</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO / JUMBOTRON ============ -->
+<section class="container mt-3">
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="hero-banner">
+        <img src="images/hero.jpg" alt="Весенняя коллекция" class="hero-img">
+        <div class="hero-text">
+          <span class="hero-label">Новая коллекция</span>
+          <h1 class="hero-title">Весна 2026</h1>
+          <p class="hero-sub">Стильные образы для твоего вдохновения</p>
+          <a href="#catalog" class="btn btn-pink btn-lg mt-2">Перейти к покупкам <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <!-- Инфо-карточка преимуществ -->
+    <div class="col-lg-4">
+      <div class="card info-card h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-truck info-ico"></i>
+            <div><b>Бесплатная доставка</b><p class="mb-0 small text-secondary">при заказе от 3000 ₽</p></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-arrow-repeat info-ico"></i>
+            <div><b>Лёгкий возврат</b><p class="mb-0 small text-secondary">в течение 14 дней</p></div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <i class="bi bi-shield-check info-ico"></i>
+            <div><b>Гарантия качества</b><p class="mb-0 small text-secondary">только проверенные бренды</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ХЛЕБНЫЕ КРОШКИ ============ -->
+<div class="container mt-3">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="#" class="crumb">Главная</a></li>
+      <li class="breadcrumb-item"><a href="#" class="crumb">Каталог</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Женская одежда</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ============ КАТАЛОГ: ФИЛЬТРЫ + ТОВАРЫ ============ -->
+<main class="container my-4" id="catalog">
+  <div class="row g-4">
+
+    <!-- Панель фильтров (col-lg-3) -->
+    <aside class="col-lg-3">
+      <div class="card filter-card">
+        <div class="card-body">
+
+          <h5 class="fw-bold mb-3">Фильтры</h5>
+
+          <!-- Категории -->
+          <h6 class="filter-title">Категории</h6>
+          <div class="list-group list-group-flush">
+            <label class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-1 py-1">
+              <span class="form-check"><input class="form-check-input" type="checkbox"> <span class="small">Платья</span></span>
+              <span class="badge rounded-pill count-pill">24</span>
+            </label>
+            <label class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-1 py-1">
+              <span class="form-check"><input class="form-check-input" type="checkbox"> <span class="small">Брюки</span></span>
+              <span class="badge rounded-pill count-pill">18</span>
+            </label>
+            <label class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-1 py-1">
+              <span class="form-check"><input class="form-check-input" type="checkbox"> <span class="small">Джинсы</span></span>
+              <span class="badge rounded-pill count-pill">32</span>
+            </label>
+            <label class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-1 py-1">
+              <span class="form-check"><input class="form-check-input" type="checkbox"> <span class="small">Рубашки</span></span>
+              <span class="badge rounded-pill count-pill">26</span>
+            </label>
+            <label class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-1 py-1">
+              <span class="form-check"><input class="form-check-input" type="checkbox"> <span class="small">Юбки</span></span>
+              <span class="badge rounded-pill count-pill">14</span>
+            </label>
+            <label class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-1 py-1">
+              <span class="form-check"><input class="form-check-input" type="checkbox"> <span class="small">Аксессуары</span></span>
+              <span class="badge rounded-pill count-pill">20</span>
+            </label>
+          </div>
+
+          <!-- Размер -->
+          <h6 class="filter-title mt-3">Размер</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-size">XS</button>
+            <button class="btn btn-size active">S</button>
+            <button class="btn btn-size">M</button>
+            <button class="btn btn-size">L</button>
+            <button class="btn btn-size">XL</button>
+          </div>
+
+          <!-- Цвет -->
+          <h6 class="filter-title mt-3">Цвет</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="color-dot" style="background:#111827"></span>
+            <span class="color-dot" style="background:#ffffff; border:1px solid #e5e7eb"></span>
+            <span class="color-dot" style="background:#ef4444"></span>
+            <span class="color-dot" style="background:#f59e0b"></span>
+            <span class="color-dot" style="background:#22c55e"></span>
+            <span class="color-dot selected" style="background:#ec4899"></span>
+            <span class="color-dot" style="background:#3b82f6"></span>
+          </div>
+
+          <!-- Цена -->
+          <h6 class="filter-title mt-3">Цена</h6>
+          <input type="range" class="form-range price-range" min="0" max="20000" value="8000" id="priceRange" oninput="updatePrice(this.value)">
+          <div class="d-flex justify-content-between small text-secondary">
+            <span>0 ₽</span><span class="fw-bold text-dark" id="priceOut">8 000 ₽</span><span>20 000 ₽</span>
+          </div>
+
+          <!-- Бренд -->
+          <h6 class="filter-title mt-3">Бренд</h6>
+          <div class="form-check small mb-1"><input class="form-check-input" type="checkbox" id="b1"><label class="form-check-label d-flex justify-content-between w-100" for="b1">Zara <span class="text-secondary">18</span></label></div>
+          <div class="form-check small mb-1"><input class="form-check-input" type="checkbox" id="b2"><label class="form-check-label d-flex justify-content-between w-100" for="b2">H&M <span class="text-secondary">24</span></label></div>
+          <div class="form-check small mb-1"><input class="form-check-input" type="checkbox" id="b3"><label class="form-check-label d-flex justify-content-between w-100" for="b3">Mango <span class="text-secondary">16</span></label></div>
+          <div class="form-check small mb-1"><input class="form-check-input" type="checkbox" id="b4"><label class="form-check-label d-flex justify-content-between w-100" for="b4">Uniqlo <span class="text-secondary">20</span></label></div>
+          <div class="form-check small mb-3"><input class="form-check-input" type="checkbox" id="b5"><label class="form-check-label d-flex justify-content-between w-100" for="b5">Bershka <span class="text-secondary">12</span></label></div>
+
+          <button class="btn btn-pink w-100">Применить фильтры</button>
+          <button class="btn btn-link w-100 small text-reset text-decoration-none text-secondary">Сбросить</button>
+
+        </div>
+      </div>
+    </aside>
+
+    <!-- Каталог товаров (col-lg-9) -->
+    <div class="col-lg-9">
+
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h4 class="fw-bold mb-0">Женская одежда</h4>
+          <span class="small text-secondary">Найдено 128 товаров</span>
+        </div>
+        <!-- Сортировка (dropdown) -->
+        <div class="d-flex align-items-center gap-2">
+          <div class="dropdown">
+            <button class="btn btn-outline-sort dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              Популярные
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Популярные</a></li>
+              <li><a class="dropdown-item" href="#">Сначала дешевле</a></li>
+              <li><a class="dropdown-item" href="#">Сначала дороже</a></li>
+              <li><a class="dropdown-item" href="#">По рейтингу</a></li>
+            </ul>
+          </div>
+          <!-- Переключение вида -->
+          <div class="btn-group view-toggle">
+            <button class="btn active"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+            <button class="btn"><i class="bi bi-list"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сетка карточек -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+
+        <!-- Товар 1 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-1.jpg" class="card-img-top" alt="Платье с поясом">
+              <span class="badge sale-badge">-20%</span>
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Платье с поясом</h6>
+              <div class="mb-1">
+                <span class="price">3 990 ₽</span>
+                <span class="old-price">4 990 ₽</span>
+              </div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <span class="text-secondary">4.9 (132)</span>
+              </div>
+              <div class="sizes small my-2">XS <span class="size-active">S</span> M L</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#111827"></span>
+                <span class="color-dot-sm" style="background:#ec4899"></span>
+                <span class="color-dot-sm" style="background:#3b82f6"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Товар 2 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-2.jpg" class="card-img-top" alt="Джинсовая куртка">
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Джинсовая куртка</h6>
+              <div class="mb-1"><span class="price">5 490 ₽</span></div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <span class="text-secondary">4.8 (95)</span>
+              </div>
+              <div class="sizes small my-2">S <span class="size-active">M</span> L XL</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#3b82f6"></span>
+                <span class="color-dot-sm" style="background:#111827"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Товар 3 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-3.jpg" class="card-img-top" alt="Кружевная блузка">
+              <span class="badge new-badge">Новинка</span>
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Кружевная блузка</h6>
+              <div class="mb-1"><span class="price">2 990 ₽</span></div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                <span class="text-secondary">4.9 (77)</span>
+              </div>
+              <div class="sizes small my-2">XS S <span class="size-active">M</span> L</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#ffffff; border:1px solid #e5e7eb"></span>
+                <span class="color-dot-sm" style="background:#ec4899"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Товар 4 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-4.jpg" class="card-img-top" alt="Тренч классический">
+              <span class="badge sale-badge">-15%</span>
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Тренч классический</h6>
+              <div class="mb-1">
+                <span class="price">7 990 ₽</span>
+                <span class="old-price">9 490 ₽</span>
+              </div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                <span class="text-secondary">4.7 (41)</span>
+              </div>
+              <div class="sizes small my-2"><span class="size-active">S</span> M L XL</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#d4b896"></span>
+                <span class="color-dot-sm" style="background:#111827"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Товар 5 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-5.jpg" class="card-img-top" alt="Юбка миди плиссе">
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Юбка миди плиссе</h6>
+              <div class="mb-1"><span class="price">3 490 ₽</span></div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                <span class="text-secondary">4.6 (58)</span>
+              </div>
+              <div class="sizes small my-2">XS <span class="size-active">S</span> M L</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#111827"></span>
+                <span class="color-dot-sm" style="background:#f59e0b"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Товар 6 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-6.jpg" class="card-img-top" alt="Свитер оверсайз">
+              <span class="badge new-badge">Новинка</span>
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Свитер оверсайз</h6>
+              <div class="mb-1">
+                <span class="price">4 290 ₽</span>
+                <span class="old-price">5 190 ₽</span>
+              </div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <span class="text-secondary">4.8 (64)</span>
+              </div>
+              <div class="sizes small my-2"><span class="size-active">S</span> M L XL</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#f3f4f6; border:1px solid #e5e7eb"></span>
+                <span class="color-dot-sm" style="background:#22c55e"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Товар 7 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-7.jpg" class="card-img-top" alt="Кожаная куртка">
+              <span class="badge sale-badge">-25%</span>
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Кожаная куртка</h6>
+              <div class="mb-1">
+                <span class="price">9 990 ₽</span>
+                <span class="old-price">13 320 ₽</span>
+              </div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                <span class="text-secondary">4.7 (89)</span>
+              </div>
+              <div class="sizes small my-2">S M <span class="size-active">L</span> XL</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#111827"></span>
+                <span class="color-dot-sm" style="background:#7c2d12"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Товар 8 -->
+        <div class="col">
+          <div class="card product-card h-100">
+            <div class="img-wrap">
+              <img src="images/product-8.jpg" class="card-img-top" alt="Летнее платье">
+              <button class="fav-btn" onclick="toggleFav(this)"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <h6 class="product-name">Летнее платье</h6>
+              <div class="mb-1"><span class="price">3 790 ₽</span></div>
+              <div class="small stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                <span class="text-secondary">4.5 (37)</span>
+              </div>
+              <div class="sizes small my-2">XS <span class="size-active">S</span> M</div>
+              <div class="d-flex gap-1 mb-2">
+                <span class="color-dot-sm" style="background:#ec4899"></span>
+                <span class="color-dot-sm" style="background:#ffffff; border:1px solid #e5e7eb"></span>
+              </div>
+              <button class="btn btn-pink w-100" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Пагинация -->
+      <nav class="mt-4 d-flex justify-content-center">
+        <ul class="pagination pagination-pink">
+          <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">4</a></li>
+          <li class="page-item"><a class="page-link" href="#">5</a></li>
+          <li class="page-item"><a class="page-link" href="#">›</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ПОПУЛЯРНЫЕ КАТЕГОРИИ ============ -->
+<section class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Популярные категории</h4>
+    <a href="#" class="btn btn-pink rounded-circle p-2"><i class="bi bi-chevron-right"></i></a>
+  </div>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+    <div class="col"><div class="card cat-card"><img src="images/cat-1.jpg" class="cat-img" alt="Платья"><div class="cat-body"><b>Платья</b><span class="small text-secondary">120 товаров</span></div></div></div>
+    <div class="col"><div class="card cat-card"><img src="images/cat-2.jpg" class="cat-img" alt="Верхняя одежда"><div class="cat-body"><b>Верхняя одежда</b><span class="small text-secondary">86 товаров</span></div></div></div>
+    <div class="col"><div class="card cat-card"><img src="images/cat-3.jpg" class="cat-img" alt="Футболки"><div class="cat-body"><b>Футболки</b><span class="small text-secondary">93 товара</span></div></div></div>
+    <div class="col"><div class="card cat-card"><img src="images/cat-4.jpg" class="cat-img" alt="Джинсы"><div class="cat-body"><b>Джинсы</b><span class="small text-secondary">54 товара</span></div></div></div>
+    <div class="col"><div class="card cat-card"><img src="images/cat-5.jpg" class="cat-img" alt="Аксессуары"><div class="cat-body"><b>Аксессуары</b><span class="small text-secondary">74 товара</span></div></div></div>
+    <div class="col"><div class="card cat-card"><img src="images/cat-6.jpg" class="cat-img" alt="Обувь"><div class="cat-body"><b>Обувь</b><span class="small text-secondary">56 товаров</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ ПОДПИСКА (alert section) ============ -->
+<section class="container mb-5">
+  <div class="alert alert-subscribe d-flex flex-wrap align-items-center gap-3 mb-0">
+    <i class="bi bi-envelope-heart-fill sub-ico"></i>
+    <div class="me-auto">
+      <b class="d-block">Будьте в курсе новинок и скидок!</b>
+      <span class="small">Подпишитесь на нашу рассылку и получайте специальные предложения</span>
+    </div>
+    <form class="d-flex gap-2 flex-grow-1" onsubmit="return subscribe(event)">
+      <input type="email" class="form-control" placeholder="Ваш e-mail" id="subEmail" required>
+      <button class="btn btn-pink px-4" type="submit">Подписаться</button>
+    </form>
+  </div>
+  <div class="small text-success ps-2 pt-1 d-none" id="subOk">Спасибо за подписку! Проверьте почту ✉</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-dark text-white pt-5 pb-4">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <a class="navbar-brand fw-bold text-white d-inline-block mb-2" href="#">
+          <i class="bi bi-bag-heart-fill logo-ico"></i> Style<span class="text-pink">Shop</span>
+        </a>
+        <p class="small text-white-50">Стильная одежда для уверенных в себе</p>
+        <div class="d-flex gap-3 fs-5 social-links">
+          <a href="#"><i class="bi bi-vk"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-telegram"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="fw-bold mb-3">Покупателям</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#">Каталог</a></li>
+          <li><a href="#">Доставка</a></li>
+          <li><a href="#">Оплата</a></li>
+          <li><a href="#">Возврат</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold mb-3">Информация</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Пункты выдачи</a></li>
+          <li><a href="#">Условия возврата</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="fw-bold mb-3">Контакты</h6>
+        <ul class="list-unstyled footer-links">
+          <li><i class="bi bi-telephone me-2"></i>+7 (999) 123-45-67</li>
+          <li><i class="bi bi-envelope me-2"></i>info@styleshop.ru</li>
+          <li><i class="bi bi-geo-alt me-2"></i>г. Москва, ул. Модная, 10</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ КОРЗИНА (offcanvas) ============ -->
+<div class="offcanvas offcanvas-end" id="cartPanel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title fw-bold">Корзина</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartList" class="text-secondary small">Корзина пуста</div>
+  </div>
+</div>
+
+<!-- ============ БЫСТРЫЙ ПРОСМОТР (modal) ============ -->
+<div class="modal fade" id="quickView" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Быстрый просмотр</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <img src="" id="qvImg" class="img-fluid rounded-3 w-100" alt="Товар">
+          </div>
+          <div class="col-md-6">
+            <h5 id="qvName" class="fw-bold"></h5>
+            <div class="small stars mb-2" id="qvStars"></div>
+            <div class="mb-3">
+              <span class="price fs-4" id="qvPrice"></span>
+              <span class="old-price" id="qvOld"></span>
+            </div>
+            <p class="small text-secondary" id="qvDesc"></p>
+            <table class="table table-sm small">
+              <tr><th class="text-secondary fw-normal">Бренд</th><td>Zara</td></tr>
+              <tr><th class="text-secondary fw-normal">Состав</th><td>100% органический хлопок</td></tr>
+              <tr><th class="text-secondary fw-normal">Размеры</th><td>XS — XL</td></tr>
+            </table>
+            <button class="btn btn-pink w-100" id="qvAddBtn">В корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
